@@ -10,7 +10,7 @@ This repository contains all scripts and pre-processed data required to reproduc
 This repository contains all scripts and pre-processed data required to reproduce the ecoacoustic analyses and figures presented in:
 
 > **"The Missing Soundscape: Ultrasound Reveals Hidden Dimensions of Ecosystem Dynamics"**
-> *[Margaux Thieury, Frédéric Sèbe, Jérémy Rouch, Bamdad Sabbagh, Nicolas Grimault, Rémi Emonet, Nicolas Mathevona, Paulo Fonseca]* — submitted to *Proceedings of the National Academy of Sciences (PNAS)*
+> *[Margaux Thieury, Frédéric Sèbe, Jérémy Rouch, Bamdad Sabbagh, Nicolas Grimault, Rémi Emonet, Nicolas Mathevona, Paulo Fonseca]* — submitted to *Methods in Ecology and Evolution (MEE)*
 
 ---
 
