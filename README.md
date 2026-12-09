@@ -1,86 +1,139 @@
-# soundscape-mozambique-ultrasound
-This repository contains all scripts and pre-processed data required to reproduce the ecoacoustic analyses and figures presented in:  "The Missing Soundscape: Ultrasound Reveals Hidden Dimensions of Ecosystem Dynamics"
-
-# Acoustic Analysis and Classification Pipeline
+# Beyond the audible: ultrasonic soundscapes in Maputo National Park
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18959834.svg)](https://zenodo.org/records/18959834?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImI4MjliMTEzLWY1ZTAtNDM5OC1iZmJkLTNmMWE0MjBhYTkzOCIsImRhdGEiOnt9LCJyYW5kb20iOiJkM2YyY2FmOTQ1ZGQyYmZlZDlmNGQyYjJlZmNjNmI0MyJ9.8qUppOvSjg1oxeIEoNw1aQBdMrT2NNrBJN8VuNbnGV5C0L1iYIWDQd04-bHImScmvyE0dzNXlUFzDy6meW_wkA)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
 
-This repository contains all scripts and pre-processed data required to reproduce the ecoacoustic analyses and figures presented in:
+This repository contains the scripts required to reproduce the ecoacoustic analyses and Figures 2B, 3, 4 and 5 presented in:
 
-> **"The Missing Soundscape: Ultrasound Reveals Hidden Dimensions of Ecosystem Dynamics"**
-> *[Margaux Thieury, Frédéric Sèbe, Jérémy Rouch, Bamdad Sabbagh, Nicolas Grimault, Rémi Emonet, Nicolas Mathevona, Paulo Fonseca]* — submitted to *Methods in Ecology and Evolution (MEE)*
+> **Beyond the audible: an information-theoretic framework reveals the ecological value of ultrasonic soundscapes.**
+>
+> Thieury M., Sèbe F., Rouch J., Sabbagh B., Grimault N., Emonet R., Mathevon N., Fonseca P. — Submitted to *Ecological Informatics*.
 
----
+## Data availability
 
-## Data Availability
+The data required to reproduce the analyses are available in two repositories:
 
-Raw audio recordings are not distributed here due to size constraints. Selected audio samples and all intermediate data products are available on Zenodo:
+- **Zenodo:** [https://doi.org/10.5281/zenodo.18959834](https://zenodo.org/records/18959834?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImI4MjliMTEzLWY1ZTAtNDM5OC1iZmJkLTNmMWE0MjBhYTkzOCIsImRhdGEiOnt9LCJyYW5kb20iOiJkM2YyY2FmOTQ1ZGQyYmZlZDlmNGQyYjJlZmNjNmI0MyJ9.8qUppOvSjg1oxeIEoNw1aQBdMrT2NNrBJN8VuNbnGV5C0L1iYIWDQd04-bHImScmvyE0dzNXlUFzDy6meW_wkA) — acoustic features (`features_256_v2.zip`), classification outputs (`results_prediction_RF_V2.zip`), figures, taxon presence data (`presence_rate_acoustic_data.xlsx`) and selected audio samples.
+- **Recherche Data Gouv:** DOI **[TO BE ADDED]** — complete raw audio recordings (approximately 750 GB, lossless FLAC).
 
-**Dataset:** [https://doi.org/10.5281/zenodo.18959834](https://zenodo.org/records/18959834?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImI4MjliMTEzLWY1ZTAtNDM5OC1iZmJkLTNmMWE0MjBhYTkzOCIsImRhdGEiOnt9LCJyYW5kb20iOiJkM2YyY2FmOTQ1ZGQyYmZlZDlmNGQyYjJlZmNjNmI0MyJ9.8qUppOvSjg1oxeIEoNw1aQBdMrT2NNrBJN8VuNbnGV5C0L1iYIWDQd04-bHImScmvyE0dzNXlUFzDy6meW_wkA)
+The audio subset on Zenodo contains one minute of recording every two hours for one day per campaign and habitat (five campaigns and five habitats). It is intended for listening and testing, not for regenerating the complete feature dataset.
 
-The audio subset consists of one minute of recording every two hours for one full day per month (March, May, July, October, and December) across five habitats (wet grassland, forest, lake, pond, and savanna). These excerpts illustrate the soundscape conditions used for acoustic feature extraction and subsequent analyses.
+**All main analyses and figures can be reproduced from the intermediate data on Zenodo, without downloading the complete raw recordings.**
 
-All intermediate products (acoustic features and classification outputs) are provided on Zenodo to ensure full reproducibility of the workflow and figures without re-running the full pipeline.
+## Repository structure
 
-
----
-
-## Repository Structure
-
-```
-soundscape-mozambique-pnas/
-├── figure2B_radar.py          # Radar plots of dominant taxa presence
-├── 1-features_extraction.py   # Acoustic feature extraction
-├── 2-classification.py        # SVM classification
-├── 3-Result-figure3-4-5.py    # Results and figure generation
-├── presence_rate_acoustic_data.xlsx
+```text
+.
+├── scripts/
+│   ├── 01_extract_spectral_features.py   # Acoustic feature extraction
+│   ├── 02_model_selection_svm_rf.py       # SVM / Random Forest comparison
+│   ├── 03_classification_rf.py           # Random Forest classification
+│   ├── 04_make_figures_3_4_5.py           # Results and Figures 3–5
+│   └── 05_make_figure_2B_radar.py         # Figure 2B: radar plots
 ├── requirements.txt
 ├── LICENSE
 └── README.md
 ```
 
----
+## Installation and quick start
+
+Python 3.9 or later is required. Install the dependencies in your Python environment:
+
+```bash
+pip install -r requirements.txt
+```
+Scripts can be run from the repository root using Python, or opened in Spyder and executed after checking the paths in the `EDIT HERE` block at the top of each script. Relative paths are resolved from the repository root.
+
+| To reproduce | Download from Zenodo | Run (in `scripts/`) |
+|---|---|---|
+| Figure 2B | `presence_rate_acoustic_data.xlsx` | `05_make_figure_2B_radar.py` |
+| Figures 3–5 directly | `results_prediction_RF_V2.zip` | `04_make_figures_3_4_5.py` |
+| Classification and Figures 3–5 | `features_256_v2.zip` | `03_classification_rf.py`, then `04_make_figures_3_4_5.py` |
+| Model selection | `features_256_v2.zip` | `02_model_selection_svm_rf.py` |
+
+Extract the downloaded archives into `data/` and place the Excel file directly in `data/`. The expected data layout is described in `data/README.md`.
 
 ## Pipeline
 
-The pipeline is organized into two main components: presence analysis (Figure 2B) and acoustic classification (Figures 3–5).
+The pipeline is organized into two components: taxon presence analysis (Figure 2B) and acoustic classification (Figures 3–5). All scripts listed below are located in `scripts/`.
 
 ### A — Figure 2B: Radar plots of dominant taxa presence
 
-- **Script:** `figure2B_radar.py`
-- **Input (provided):** `presence_rate_acoustic_data.xlsx`
-- **Description:** Generates radar (polar) plots representing the mean daily presence rate (proportion of minutes containing vocalizations) of dominant taxa across five habitats, day and night periods, and five months. Outputs one radar plot per habitat × period combination.
+- **Script:** `05_make_figure_2B_radar.py`
+- **Input (Zenodo):** `data/presence_rate_acoustic_data.xlsx`
+- **Output:** `data/figures_RF_V2/Figure2B_radar/` (10 PNG files)
+- **Description:** Generates radar plots of taxon presence rates across five habitats, five campaigns and day/night periods. Presence rate is the proportion of annotated one-minute recordings containing vocalizations of the taxon: birds, insects and amphibians in the audible band; bats and insects in the ultrasonic band. Months are positioned according to the calendar, and aggregated values are checked against the raw annotations.
+
+This script is independent of the acoustic classification workflow. For the ultrasonic band at the pond (Lagoon), the recordings from 11 March and 5 July 2023 are used instead of 17 March and 1 July 2023, respectively.
 
 ### B — Acoustic classification workflow
 
 #### B.1 — Acoustic feature extraction
 
-- **Script:** `1-features_extraction.py`
-- **Output (provided on Zenodo):** `data/features_256/`
-- **Description:** Extracts FFT-based spectral features from recordings, including frequency-bin energy features and band-specific representations (audible, ultrasonic, full spectrum). These features are used as input for machine learning classification.
+- **Script:** `01_extract_spectral_features.py`
+- **Input:** Complete raw audio recordings (75 site-days, WAV format).
+- **Output (also provided on Zenodo):** `data/features_256_v2/` (75 CSV files and `_metadata/frequency_bin_map_v2.csv`).
+- **Description:** Extracts 256 log-transformed spectral features from mono recordings sampled at 96 kHz, using a 100-ms Hann STFT with 50% overlap and no padding. Time-averaged spectral magnitudes are grouped into 128 audible frequency groups (150–18,000 Hz) and 128 ultrasonic groups (18,000–35,850 Hz), then transformed using `ln(x + 1e-10)`. Day/night is determined from local sunrise and sunset (Africa/Maputo). Recordings shorter than 50 s are excluded; incomplete recording days are retained without padding or simulation.
 
-#### B.2 — SVM classification of acoustic features
+For this step only, download the complete audio dataset from Recherche Data Gouv and convert the FLAC files to WAV while preserving their original bit depth and file names. For example, for 16-bit recordings:
 
-- **Script:** `2-classification.py`
-- **Output (provided on Zenodo):** `results_classification/`
-- **Description:** Performs supervised classification using Support Vector Machines (SVM) with training/testing splits across temporal or habitat conditions, predictions per frequency band, and probability outputs per class. Generates CSV files containing predicted labels and performance metrics.
+```bash
+ffmpeg -i in.flac -c:a pcm_s16le out.wav
+```
 
-#### B.3 — Classification results and figure generation
+Use `pcm_s24le` for 24-bit recordings. The expected audio directory structure is:
 
-- **Script:** `3-Result-figure3-4-5.py`
-- **Input (provided on Zenodo):** `results_classification/`
-- **Description:** Computes evaluation metrics and produces visualizations including accuracy and F1-score summaries, mutual information metrics, and boxplots. Used to generate Figures 3, 4, and 5.
----
+```text
+<campaign folder>/<logger>_segments/YYYYMMDD_HHMMSS.wav
+```
+
+Logger identifiers are 6, 9, 10, 11 and 12.
+
+#### B.2 — Model selection: SVM vs Random Forest
+
+- **Script:** `02_model_selection_svm_rf.py`
+- **Input (Zenodo):** `data/features_256_v2/`
+- **Output:** `optimization_grid_selection.csv` and `optimization_outer_scores.csv`.
+- **Description:** Compares Support Vector Machines (SVM) and Random Forest models using 64, 128 and 256 spectral bins and nested cross-validation, with one recording-day rank held out at a time.
+
+This step evaluates model and feature-resolution choices. It is not required to run the final classification, which uses a fixed Random Forest configuration.
+
+#### B.3 — Random Forest classification
+
+- **Script:** `03_classification_rf.py`
+- **Input (Zenodo):** `data/features_256_v2/`
+- **Output (also provided on Zenodo):** `data/results_prediction_RF_V2/` (four summary CSV files and 522 prediction tables containing class probabilities).
+- **Description:** Performs classification across three spectral representations (audible, ultrasonic and full spectrum), seven prediction tasks (58 settings in total) and three held-out day ranks. The fixed Random Forest uses 300 trees, `max_features='sqrt'`, balanced class weights and random seed 24; it does not use fold-specific winners from B.2.
+
+The three recording days of each site are ranked 0, 1 and 2, and each rank is held out in turn. Ecological classes combine campaign, habitat and day/night period (50 classes).
+
+#### B.4 — Classification results and figure generation
+
+- **Script:** `04_make_figures_3_4_5.py`
+- **Input (Zenodo):** Four summary CSV files in `data/results_prediction_RF_V2/`.
+- **Output:** `data/figures_RF_V2/` (seven PNG figures and `Figure3_Wilcoxon_Holm_12_tests.csv`).
+- **Description:** Generates Figures 3, 4 and 5 from the classification summary tables and performs the Holm-corrected Wilcoxon tests.
+
+This step can be run directly using the classification outputs provided on Zenodo, without re-running model selection or classification.
+
+## Reproducibility notes
+
+- Campaign labels: `MAY2022`, `DECEMBRE2022`, `MARCH2023`, `JULY2023`, `OCTOBER2023`.
+- Habitat labels: `Forest`, `Lake`, `Lagoon` (displayed as **Pond**), `Savannah`, `Wetgrassland`.
+- Random seed: 24. Results may differ slightly across scikit-learn versions; use `environment_versions.txt` to reproduce the original environment.
+- Prediction tables are saved as `.csv.gz` by default. Set `COMPRESS_PREDICTIONS = False` in `03_classification_rf.py` to save uncompressed CSV files.
+- Runtime and memory requirements: not yet documented.
+
+## Citation
+
+Please cite the article and the Zenodo dataset (see `CITATION.cff`).
 
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
-
----
+Code is released under the MIT License (see [LICENSE](LICENSE)). Zenodo data are released under CC BY 4.0; see the Recherche Data Gouv record for the license applicable to the raw recordings.
 
 ## Contact
 
-**[Margaux Thieury]** — [thieury-m@hotmail.fr]
-[ORCID: https://orcid.org/0009-0005-8964-3815]
+**Margaux Thieury** — [thieury-m@hotmail.fr](mailto:thieury-m@hotmail.fr) — [ORCID](https://orcid.org/0009-0005-8964-3815)
+
